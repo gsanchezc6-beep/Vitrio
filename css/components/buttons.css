@@ -1,0 +1,49 @@
+/* Botones, precio y aviso de agotado. */
+.button {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  background: var(--color-board);
+  border: 0;
+  border-radius: var(--radius);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--color-board-dark);
+}
+
+.button--accent {
+  padding: 0.75rem 1.4rem;
+  background: var(--color-gold);
+  color: var(--color-board-dark);
+}
+
+.button--accent:hover {
+  background: #f0c567;
+}
+
+.button--plain {
+  background: none;
+  color: var(--color-board);
+}
+
+.button--plain:hover {
+  background: var(--color-background);
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.price--large {
+  font-size: 1.75rem;
+}
+
+.sold-out {
+  color: var(--color-muted);
+  font-weight: 600;
+}

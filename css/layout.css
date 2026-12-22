@@ -1,0 +1,138 @@
+/* Estructura común: contenedor, encabezado y pie. */
+.container {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 2.5rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--color-surface);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-block: 0.9rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-ink);
+  font-size: 1.35rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.search {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.55rem 0.9rem;
+  background: var(--color-background);
+  border: 1px solid var(--color-line);
+  border-right: 0;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.search button {
+  padding: 0.55rem 1rem;
+  background: var(--color-board);
+  border: 0;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: #fff;
+}
+
+.site-nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.site-nav a {
+  padding-block: 0.4rem;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+.cart-button {
+  padding: 0.5rem 0.9rem;
+  background: none;
+  border: 1px solid var(--color-board);
+  border-radius: var(--radius);
+  white-space: nowrap;
+}
+
+.cart-button__count {
+  display: inline-block;
+  min-width: 1.5rem;
+  margin-left: 0.25rem;
+  padding-inline: 0.4rem;
+  background: var(--color-gold);
+  border-radius: 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.site-footer {
+  padding-block: 1.5rem;
+  background: var(--color-board-dark);
+  color: #d7e5de;
+  font-size: 0.9rem;
+}
+
+/* En pantallas pequeñas el buscador pasa a su propia fila. */
+@media (max-width: 48rem) {
+  .site-header__inner {
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+  }
+
+  .site-nav {
+    order: 1;
+    margin-left: auto;
+    gap: 0.9rem;
+  }
+
+  .cart-button {
+    order: 2;
+  }
+
+  .search {
+    order: 3;
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 30rem) {
+  .site-nav a:first-child {
+    display: none; /* el logo ya lleva al inicio */
+  }
+}

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kingston Fury Beast 16 GB DDR5 | Vitrio</title>
+  <link rel="icon" href="../../img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../css/base.css">
+  <link rel="stylesheet" href="../../css/layout.css">
+  <link rel="stylesheet" href="../../css/components/buttons.css">
+  <link rel="stylesheet" href="../../css/components/cart.css">
+  <link rel="stylesheet" href="../../css/pages/product_detail.css">
+  <script src="../../js/cart.js" defer></script>
+  <script src="../../js/gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="../../index.html">
+        <img src="../../img/logo.svg" alt="" width="32" height="32">
+        Vitrio
+      </a>
+      <form class="search" action="../../pages/productos.html" role="search">
+        <input id="buscador" type="search" name="q" aria-label="Buscar productos" placeholder="Buscar memoria, laptop, teclado…">
+        <button type="submit">Buscar</button>
+      </form>
+      <nav class="site-nav" aria-label="Menú principal">
+        <a href="../../index.html">Inicio</a>
+        <a href="../../pages/productos.html">Productos</a>
+      </nav>
+      <button class="cart-button" id="abrir-carrito" type="button">
+        Carrito <span class="cart-button__count" id="contador-carrito">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="container section">
+      <p><a href="../../pages/productos.html">Volver a productos</a></p>
+
+      <article class="product-detail">
+        <div class="gallery">
+          <img class="gallery__main" id="imagen-principal" src="../../img/products/kingston-fury-beast-16gb-1.webp" alt="Kingston Fury Beast 16 GB DDR5" width="880" height="660">
+          <div class="gallery__thumbs">
+            <button class="gallery__thumb" type="button" data-image="../../img/products/kingston-fury-beast-16gb-1.webp" aria-label="Ver imagen 1" aria-pressed="true">
+              <img src="../../img/products/kingston-fury-beast-16gb-1.webp" alt="" width="880" height="660">
+            </button>
+            <button class="gallery__thumb" type="button" data-image="../../img/products/kingston-fury-beast-16gb-2.webp" aria-label="Ver imagen 2" aria-pressed="false">
+              <img src="../../img/products/kingston-fury-beast-16gb-2.webp" alt="" width="880" height="660">
+            </button>
+          </div>
+        </div>
+        <div>
+          <p class="product-detail__category">Componentes de PC</p>
+          <h1>Kingston Fury Beast 16 GB DDR5</h1>
+          <p class="price price--large">$450,97</p>
+          <p>Memoria RAM para computadoras de escritorio, con disipador de perfil bajo y perfiles Intel XMP 3.0 para overclocking.</p>
+          <p>Disponibles: 8</p>
+          <button class="button" type="button" data-add-to-cart
+                  data-slug="kingston-fury-beast-16gb" data-name="Kingston Fury Beast 16 GB DDR5"
+                  data-price="450.97" data-stock="8"
+                  aria-label="Agregar Kingston Fury Beast 16 GB DDR5 al carrito">Agregar</button>
+          <h2>Especificaciones</h2>
+          <table class="specs">
+            <tbody>
+              <tr>
+                <th scope="row">Capacidad</th>
+                <td>16 GB</td>
+              </tr>
+              <tr>
+                <th scope="row">Tipo</th>
+                <td>DDR5 DIMM, 288 pines</td>
+              </tr>
+              <tr>
+                <th scope="row">Velocidad</th>
+                <td>5600 MHz</td>
+              </tr>
+              <tr>
+                <th scope="row">Latencia</th>
+                <td>CL40</td>
+              </tr>
+              <tr>
+                <th scope="row">ECC</th>
+                <td>No</td>
+              </tr>
+              <tr>
+                <th scope="row">Color</th>
+                <td>Negro</td>
+              </tr>
+              <tr>
+                <th scope="row">Modelo</th>
+                <td>KF556C40BB-16</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Vitrio, tienda de componentes tecnológicos. Proyecto académico, sin ventas reales. Precios de referencia consultados el 22 de diciembre de 2026.</p>
+    </div>
+  </footer>
+
+  <dialog class="cart" id="carrito" aria-labelledby="titulo-carrito">
+    <div class="cart__header">
+      <h2 id="titulo-carrito">Tu carrito</h2>
+      <button class="button button--plain" id="cerrar-carrito" type="button">Cerrar</button>
+    </div>
+    <p id="carrito-vacio">Todavía no has agregado productos.</p>
+    <ul class="cart__items" id="carrito-items"></ul>
+    <p class="cart__total" id="carrito-total" hidden>Subtotal <strong></strong></p>
+  </dialog>
+
+  <template id="plantilla-item">
+    <li class="cart-item">
+      <div>
+        <p class="cart-item__name"></p>
+        <p class="cart-item__price"></p>
+      </div>
+      <div class="cart-item__actions">
+        <button type="button" data-action="decrease">−</button>
+        <span class="cart-item__quantity"></span>
+        <button type="button" data-action="increase">+</button>
+      </div>
+    </li>
+  </template>
+  <p class="visually-hidden" id="aviso-carrito" role="status"></p>
+</body>
+</html>

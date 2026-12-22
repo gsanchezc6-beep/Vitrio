@@ -1,0 +1,159 @@
+/* Portada: mosaico con un producto destacado y dos accesos a categorías. */
+.hero {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+}
+
+.hero__main,
+.hero__tile {
+  overflow: hidden;
+  border-radius: 1.25rem;
+}
+
+/* Bloque principal */
+.hero__main {
+  grid-row: span 2;
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  align-items: center;
+  gap: 1.5rem;
+  min-height: 31rem;
+  padding: 2.75rem;
+  /* La luz detrás del producto lo separa del fondo oscuro. */
+  background: radial-gradient(circle at 74% 46%, #4fb58c 0%, #1b7a56 24%, var(--color-board) 52%);
+  color: #fff;
+}
+
+.hero__main h1 {
+  font-size: clamp(2.1rem, 3.6vw, 3rem);
+}
+
+.hero__main p {
+  max-width: 30ch;
+  margin-block: 1rem 1.75rem;
+  font-size: 1.15rem;
+}
+
+.hero__product {
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+}
+
+.hero__product img {
+  width: 100%;
+  margin-bottom: 1.25rem;
+  filter: drop-shadow(0 1.5rem 1.25rem rgb(8 40 30 / 55%));
+}
+
+.hero__product-name {
+  display: block;
+  font-weight: 600;
+}
+
+.hero__product:hover .hero__product-name {
+  text-decoration: underline;
+}
+
+/* Accesos a categorías */
+.hero__tile {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.hero__tile--laptops {
+  background: #cfe3da;
+}
+
+.hero__tile--keyboards {
+  background: var(--color-gold);
+}
+
+.hero__tile h2 {
+  font-size: 1.5rem;
+}
+
+.hero__tile:hover h2 {
+  text-decoration: underline;
+}
+
+.hero__tile img {
+  width: 68%;
+  margin: auto 0 0 auto;
+}
+
+.hero__tile--keyboards img {
+  width: 100%;
+  margin-block: auto;
+}
+
+.hero__product img,
+.hero__tile img {
+  transition: transform 0.3s;
+}
+
+.hero__product:hover img,
+.hero__tile:hover img {
+  transform: scale(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__product img,
+  .hero__tile img {
+    transition: none;
+  }
+}
+
+/* Tableta: el bloque principal arriba y las categorías debajo. */
+@media (max-width: 62rem) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  .hero__main {
+    grid-row: auto;
+    grid-column: span 2;
+    min-height: 0;
+  }
+
+  .hero__tile {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hero {
+    gap: 0.75rem;
+    padding-top: 1rem;
+  }
+
+  .hero__main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding: 1.75rem 1.25rem;
+    background: radial-gradient(circle at 50% 72%, #4fb58c 0%, #1b7a56 26%, var(--color-board) 55%);
+  }
+
+  .hero__tile {
+    padding: 1rem;
+  }
+
+  .hero__tile h2 {
+    font-size: 1.2rem;
+  }
+
+  .hero__tile p {
+    font-size: 0.9rem;
+  }
+
+  .hero__tile img {
+    width: 100%;
+  }
+}

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Productos | Vitrio</title>
+  <link rel="icon" href="../img/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/layout.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/filters.css">
+  <link rel="stylesheet" href="../css/components/product-card.css">
+  <link rel="stylesheet" href="../css/components/cart.css">
+  <script src="../js/cart.js" defer></script>
+  <script src="../js/catalog.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="logo" href="../index.html">
+        <img src="../img/logo.svg" alt="" width="32" height="32">
+        Vitrio
+      </a>
+      <form class="search" action="../pages/productos.html" role="search">
+        <input id="buscador" type="search" name="q" aria-label="Buscar productos" placeholder="Buscar memoria, laptop, teclado…">
+        <button type="submit">Buscar</button>
+      </form>
+      <nav class="site-nav" aria-label="Menú principal">
+        <a href="../index.html">Inicio</a>
+        <a href="../pages/productos.html">Productos</a>
+      </nav>
+      <button class="cart-button" id="abrir-carrito" type="button">
+        Carrito <span class="cart-button__count" id="contador-carrito">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="container section" id="productos">
+      <h1>Productos</h1>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar por categoría">
+          <button class="chip" type="button" data-category="" aria-pressed="true">Todos</button>
+          <button class="chip" type="button" data-category="componentes" aria-pressed="false">Componentes de PC</button>
+          <button class="chip" type="button" data-category="laptops" aria-pressed="false">Laptops</button>
+          <button class="chip" type="button" data-category="teclados" aria-pressed="false">Teclados</button>
+        </div>
+        <label class="sort">
+          Ordenar por
+          <select id="orden">
+            <option value="">Destacados</option>
+            <option value="asc">Menor precio</option>
+            <option value="desc">Mayor precio</option>
+          </select>
+        </label>
+      </div>
+      <p class="results" id="resultados" role="status">8 productos</p>
+      <ul class="product-grid" id="lista-productos">
+        <li class="product-card" data-category="componentes" data-price="450.97" data-keywords="memoria ram">
+          <div class="product-card__media">
+            <img class="product-card__image" src="../img/products/kingston-fury-beast-16gb-1.webp" alt="" width="880" height="660">
+            <img class="product-card__image product-card__image--alt" src="../img/products/kingston-fury-beast-16gb-2.webp" alt="" width="880" height="660" loading="lazy">
+          </div>
+          <p class="product-card__category">Componentes de PC</p>
+          <h3 class="product-card__name">
+            <a href="productos/kingston-fury-beast-16gb.html">Kingston Fury Beast 16 GB DDR5</a>
+          </h3>
+          <div class="product-card__footer">
+            <p class="price">$450,97</p>
+            <button class="button" type="button" data-add-to-cart
+                    data-slug="kingston-fury-beast-16gb" data-name="Kingston Fury Beast 16 GB DDR5"
+                    data-price="450.97" data-stock="8"
+                    aria-label="Agregar Kingston Fury Beast 16 GB DDR5 al carrito">Agregar</button>
+          </div>
+        </li>
+        <li class="product-card" data-category="laptops" data-price="1113.54" data-keywords="portátil notebook">
+          <div class="product-card__media">
+            <img class="product-card__image" src="../img/products/hp-15-fc0265la-1.webp" alt="" width="880" height="660">
+            <img class="product-card__image product-card__image--alt" src="../img/products/hp-15-fc0265la-2.webp" alt="" width="880" height="660" loading="lazy">
+          </div>
+          <p class="product-card__category">Laptops</p>
+          <h3 class="product-card__name">
+            <a href="productos/hp-15-fc0265la.html">Laptop HP 15-fc0265la</a>
+          </h3>
+          <div class="product-card__footer">
+            <p class="price">$1.113,54</p>
+            <button class="button" type="button" data-add-to-cart
+                    data-slug="hp-15-fc0265la" data-name="Laptop HP 15-fc0265la"
+                    data-price="1113.54" data-stock="3"
+                    aria-label="Agregar Laptop HP 15-fc0265la al carrito">Agregar</button>
+          </div>
+        </li>
+        <li class="product-card" data-category="teclados" data-price="25.00" data-keywords="repuesto laptop">
+          <div class="product-card__media">
+            <img class="product-card__image" src="../img/products/teclado-lenovo-thinkpad-1.webp" alt="" width="880" height="660">
+            <img class="product-card__image product-card__image--alt" src="../img/products/teclado-lenovo-thinkpad-2.webp" alt="" width="880" height="660" loading="lazy">
+          </div>
+          <p class="product-card__category">Teclados</p>
+          <h3 class="product-card__name">
+            <a href="productos/teclado-lenovo-thinkpad.html">Teclado de repuesto Lenovo ThinkPad</a>
+          </h3>
+          <div class="product-card__footer">
+            <p class="price">$25,00</p>
+            <button class="button" type="button" data-add-to-cart
+                    data-slug="teclado-lenovo-thinkpad" data-name="Teclado de repuesto Lenovo ThinkPad"
+                    data-price="25.00" data-stock="12"
+                    aria-label="Agregar Teclado de repuesto Lenovo ThinkPad al carrito">Agregar</button>
+          </div>
+        </li>
+        <li class="product-card" data-category="componentes" data-price="1039.48" data-keywords="tarjeta de video gráfica gpu">
+          <div class="product-card__media">
+            <img class="product-card__image" src="../img/products/asus-prime-rx-9070-gre-1.webp" alt="" width="880" height="660">
+            <img class="product-card__image product-card__image--alt" src="../img/products/asus-prime-rx-9070-gre-2.webp" alt="" width="880" height="660" loading="lazy">
+          </div>
+          <p class="product-card__category">Componentes de PC</p>
+          <h3 class="product-card__name">
+            <a href="productos/asus-prime-rx-9070-gre.html">ASUS Prime Radeon RX 9070 GRE OC 12 GB</a>
+          </h3>
+          <div class="product-card__footer">
+            <p class="price">$1.039,48</p>
+            <button class="button" type="button" data-add-to-cart
+                    data-slug="asus-prime-rx-9070-gre" data-name="ASUS Prime Radeon RX 9070 GRE OC 12 GB"
+                    data-price="1039.48" data-stock="4"
+                    aria-label="Agregar ASUS Prime Radeon RX 9070 GRE OC 12 GB al carrito">Agregar</button>
+          </div>
+        </li>
+        <li class="product-card" data-category="componentes" data-price="146.80" data-keywords="disco sólido almacenamiento m.2">
+          <div class="product-card__media">
+            <img class="product-card__image" src="../img/products/adata-legend-900-512gb-1.webp" alt="" width="880" height="660">
+            <img class="product-card__image product-card__image--alt" src="../img/products/adata-legend-900-512gb-2.webp" alt="" width="880" height="660" loading="lazy">
+          </div>
+          <p class="product-card__category">Componentes de PC</p>
+          <h3 class="product-card__name">
+            <a href="productos/adata-legend-900-512gb.html">SSD ADATA Legend 900 512 GB</a>
+          </h3>
+          <div class="product-card__footer">
+            <p class="price">$146,80</p>
+            <button class="button" type="button" data-add-to-cart
+                    data-slug="adata-legend-900-512gb" data-name="SSD ADATA Legend 900 512 GB"
+                    data-price="146.80" data-stock="10"
+                    aria-label="Agregar SSD ADATA Legend 900 512 GB al carrito">Agregar</button>
+          </div>
+        </li>
+        <li class="product-card" data-category="teclados" data-price="25.25" data-keywords="gaming usb">
+          <div class="product-card__media">
+            <img class="product-card__image" src="../img/products/teclado-quasad-qkm-g80-1.webp" alt="" width="880" height="660">
+          </div>
+          <p class="product-card__category">Teclados</p>
+          <h3 class="product-card__name">
+            <a href="productos/teclado-quasad-qkm-g80.html">Teclado mecánico Quasad QKM-G80</a>
+          </h3>
+          <div class="product-card__footer">
+            <p class="price">$25,25</p>
+            <button class="button" type="button" data-add-to-cart
+                    data-slug="teclado-quasad-qkm-g80" data-name="Teclado mecánico Quasad QKM-G80"
+                    data-price="25.25" data-stock="5"
+                    aria-label="Agregar Teclado mecánico Quasad QKM-G80 al carrito">Agregar</button>
+          </div>
+        </li>
+        <li class="product-card" data-category="laptops" data-price="1284.15" data-keywords="portátil notebook">
+          <div class="product-card__media">
+            <img class="product-card__image" src="../img/products/microsoft-surface-laptop-6-1.webp" alt="" width="880" height="660">
+            <img class="product-card__image product-card__image--alt" src="../img/products/microsoft-surface-laptop-6-2.webp" alt="" width="880" height="660" loading="lazy">
+          </div>
+          <p class="product-card__category">Laptops</p>
+          <h3 class="product-card__name">
+            <a href="productos/microsoft-surface-laptop-6.html">Microsoft Surface Laptop 6 13,5″</a>
+          </h3>
+          <div class="product-card__footer">
+            <p class="price">$1.284,15</p>
+            <button class="button" type="button" data-add-to-cart
+                    data-slug="microsoft-surface-laptop-6" data-name="Microsoft Surface Laptop 6 13,5″"
+                    data-price="1284.15" data-stock="2"
+                    aria-label="Agregar Microsoft Surface Laptop 6 13,5″ al carrito">Agregar</button>
+          </div>
+        </li>
+        <li class="product-card" data-category="componentes" data-price="187.80" data-keywords="fuente de alimentación psu 1000 w">
+          <div class="product-card__media">
+            <img class="product-card__image" src="../img/products/corsair-rm1000e-1.webp" alt="" width="880" height="660">
+            <img class="product-card__image product-card__image--alt" src="../img/products/corsair-rm1000e-2.webp" alt="" width="880" height="660" loading="lazy">
+          </div>
+          <p class="product-card__category">Componentes de PC</p>
+          <h3 class="product-card__name">
+            <a href="productos/corsair-rm1000e.html">Fuente de poder Corsair RM1000e</a>
+          </h3>
+          <div class="product-card__footer">
+            <p class="price">$187,80</p>
+            <button class="button" type="button" data-add-to-cart
+                    data-slug="corsair-rm1000e" data-name="Fuente de poder Corsair RM1000e"
+                    data-price="187.80" data-stock="6"
+                    aria-label="Agregar Fuente de poder Corsair RM1000e al carrito">Agregar</button>
+          </div>
+        </li>
+      </ul>
+      <p class="empty" id="sin-resultados" hidden>Ningún producto coincide. Prueba con otra palabra o elige «Todos».</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Vitrio, tienda de componentes tecnológicos. Proyecto académico, sin ventas reales. Precios de referencia consultados el 22 de diciembre de 2026.</p>
+    </div>
+  </footer>
+
+  <dialog class="cart" id="carrito" aria-labelledby="titulo-carrito">
+    <div class="cart__header">
+      <h2 id="titulo-carrito">Tu carrito</h2>
+      <button class="button button--plain" id="cerrar-carrito" type="button">Cerrar</button>
+    </div>
+    <p id="carrito-vacio">Todavía no has agregado productos.</p>
+    <ul class="cart__items" id="carrito-items"></ul>
+    <p class="cart__total" id="carrito-total" hidden>Subtotal <strong></strong></p>
+  </dialog>
+
+  <template id="plantilla-item">
+    <li class="cart-item">
+      <div>
+        <p class="cart-item__name"></p>
+        <p class="cart-item__price"></p>
+      </div>
+      <div class="cart-item__actions">
+        <button type="button" data-action="decrease">−</button>
+        <span class="cart-item__quantity"></span>
+        <button type="button" data-action="increase">+</button>
+      </div>
+    </li>
+  </template>
+  <p class="visually-hidden" id="aviso-carrito" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,50 @@
+/* Barra de filtros, orden y resultados. */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  padding: 0.45rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 2rem;
+}
+
+.chip:hover {
+  border-color: var(--color-board);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--color-board);
+  border-color: var(--color-board);
+  color: #fff;
+}
+
+.sort select {
+  margin-left: 0.4rem;
+  padding: 0.45rem 0.6rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+}
+
+.results {
+  margin-block: 1rem;
+  color: var(--color-muted);
+}
+
+.empty {
+  padding: 3rem 1rem;
+  text-align: center;
+}
